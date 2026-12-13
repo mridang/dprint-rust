@@ -1,4 +1,4 @@
-.PHONY: default build build-mago build-stylua build-rumdl build-alejandra lint test clean
+.PHONY: default build build-mago build-stylua build-rumdl build-alejandra lint test docs clean
 
 ROOT_BUILD_DIR := $(abspath build)
 
@@ -30,6 +30,11 @@ test:
 	$(MAKE) -C src/stylua test
 	$(MAKE) -C src/rumdl test
 	$(MAKE) -C src/alejandra test
+
+docs:
+	cargo doc --no-deps -p dprint-plugin-mago -p dprint-plugin-stylua -p dprint-plugin-rumdl -p dprint-plugin-alejandra
+	mkdir -p $(ROOT_BUILD_DIR)/docs
+	cp -R target/doc/. $(ROOT_BUILD_DIR)/docs
 
 clean:
 	cargo clean

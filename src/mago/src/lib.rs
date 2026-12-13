@@ -1,7 +1,7 @@
 use anyhow::{anyhow, Result};
 use bumpalo::Bump;
 use dprint_core::configuration::{
-    get_unknown_property_diagnostics, get_value, ConfigKeyMap, GlobalConfiguration,
+    get_unknown_property_diagnostics, ConfigKeyMap, ConfigurationDiagnostic, GlobalConfiguration,
 };
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 use dprint_core::generate_plugin_code;
@@ -11,15 +11,52 @@ use dprint_core::plugins::{
 };
 use mago_formatter::{settings::FormatSettings, Formatter};
 use mago_php_version::PHPVersion;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use std::borrow::Cow;
 
-#[derive(Clone, Serialize)]
+/// The settings a user can write under `mago` in `dprint.json`.
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+#[non_exhaustive]
 pub struct Configuration {
+    /// Maximum line width.
     pub line_width: u32,
+    /// Number of columns for one level of indentation.
     pub indent_width: u32,
+    /// Indent with tabs instead of spaces.
     pub use_tabs: bool,
+}
+
+/// Reads each user setting into `defaults`, taking the accepted names from the type itself.
+fn read_settings(
+    mut config: ConfigKeyMap,
+    defaults: Configuration,
+    diagnostics: &mut Vec<ConfigurationDiagnostic>,
+) -> Configuration {
+    let Ok(Value::Object(mut settings)) = serde_json::to_value(&defaults) else {
+        return defaults;
+    };
+    let names: Vec<String> = settings.keys().cloned().collect();
+    for name in names {
+        let Some(value) = config.shift_remove(&name) else {
+            continue;
+        };
+        let previous = settings.get(&name).cloned().unwrap_or_default();
+        settings.insert(
+            name.clone(),
+            serde_json::to_value(value).unwrap_or_default(),
+        );
+        if let Err(err) = serde_json::from_value::<Configuration>(Value::Object(settings.clone())) {
+            diagnostics.push(ConfigurationDiagnostic {
+                property_name: name.clone(),
+                message: err.to_string(),
+            });
+            settings.insert(name, previous);
+        }
+    }
+    diagnostics.extend(get_unknown_property_diagnostics(config));
+    serde_json::from_value(Value::Object(settings)).unwrap_or(defaults)
 }
 
 #[derive(Default)]
@@ -52,36 +89,19 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         config: ConfigKeyMap,
         global_config: &GlobalConfiguration,
     ) -> PluginResolveConfigurationResult<Configuration> {
-        let mut config = config;
         let mut diagnostics = Vec::new();
-
-        let line_width = get_value(
-            &mut config,
-            "lineWidth",
-            global_config.line_width.unwrap_or(120),
+        let config = read_settings(
+            config,
+            Configuration {
+                line_width: global_config.line_width.unwrap_or(120),
+                indent_width: u32::from(global_config.indent_width.unwrap_or(4)),
+                use_tabs: global_config.use_tabs.unwrap_or(false),
+            },
             &mut diagnostics,
         );
-        let indent_width = get_value(
-            &mut config,
-            "indentWidth",
-            global_config.indent_width.unwrap_or(4),
-            &mut diagnostics,
-        );
-        let use_tabs = get_value(
-            &mut config,
-            "useTabs",
-            global_config.use_tabs.unwrap_or(false),
-            &mut diagnostics,
-        );
-
-        diagnostics.extend(get_unknown_property_diagnostics(config));
 
         PluginResolveConfigurationResult {
-            config: Configuration {
-                line_width,
-                indent_width: indent_width as u32,
-                use_tabs,
-            },
+            config,
             diagnostics,
             file_matching: FileMatchingInfo {
                 file_extensions: vec!["php".to_string(), "phtml".to_string()],
@@ -152,5 +172,17 @@ mod tests {
             .expect("formatter should succeed");
         assert!(!formatted.trim().is_empty());
         assert!(formatted.contains("function hi"));
+    }
+
+    #[test]
+    fn reads_settings_and_reports_unknown_ones() {
+        let mut map = ConfigKeyMap::new();
+        map.insert("useTabs".to_string(), true.into());
+        map.insert("nope".to_string(), 1.into());
+        let result = MagoPluginHandler.resolve_config(map, &GlobalConfiguration::default());
+        assert!(result.config.use_tabs);
+        assert_eq!(result.config.line_width, 120);
+        assert_eq!(result.diagnostics.len(), 1);
+        assert_eq!(result.diagnostics[0].property_name, "nope");
     }
 }
