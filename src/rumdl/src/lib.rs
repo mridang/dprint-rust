@@ -138,7 +138,6 @@ impl SyncPluginHandler<Configuration> for RumdlPluginHandler {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-dprint_core::generate_plugin_code!(RumdlPluginHandler, RumdlPluginHandler);
 
 #[cfg(test)]
 mod tests {

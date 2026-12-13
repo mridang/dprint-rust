@@ -127,7 +127,6 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-dprint_core::generate_plugin_code!(MagoPluginHandler, MagoPluginHandler);
 
 #[cfg(test)]
 mod tests {

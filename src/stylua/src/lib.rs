@@ -137,7 +137,6 @@ impl SyncPluginHandler<Configuration> for StyLuaPluginHandler {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-dprint_core::generate_plugin_code!(StyLuaPluginHandler, StyLuaPluginHandler);
 
 #[cfg(test)]
 mod tests {
