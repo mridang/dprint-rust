@@ -125,7 +125,6 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-dprint_core::generate_plugin_code!(AlejandraPluginHandler, AlejandraPluginHandler);
 
 #[cfg(test)]
 mod tests {
