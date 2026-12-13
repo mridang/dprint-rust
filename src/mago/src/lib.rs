@@ -25,7 +25,7 @@ pub struct Configuration {
     /// Number of columns for one level of indentation.
     pub indent_width: u32,
     /// Indent with tabs instead of spaces.
-    pub use_tabs: bool,
+    pub indent_with_tabs: bool,
 }
 
 /// Reads each user setting into `defaults`, taking the accepted names from the type itself.
@@ -95,7 +95,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
             Configuration {
                 line_width: global_config.line_width.unwrap_or(120),
                 indent_width: u32::from(global_config.indent_width.unwrap_or(4)),
-                use_tabs: global_config.use_tabs.unwrap_or(false),
+                indent_with_tabs: global_config.use_tabs.unwrap_or(false),
             },
             &mut diagnostics,
         );
@@ -132,7 +132,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         let settings = FormatSettings {
             print_width: request.config.line_width as usize,
             tab_width: request.config.indent_width as usize,
-            use_tabs: request.config.use_tabs,
+            use_tabs: request.config.indent_with_tabs,
             ..Default::default()
         };
 
@@ -177,10 +177,10 @@ mod tests {
     #[test]
     fn reads_settings_and_reports_unknown_ones() {
         let mut map = ConfigKeyMap::new();
-        map.insert("useTabs".to_string(), true.into());
+        map.insert("indentWithTabs".to_string(), true.into());
         map.insert("nope".to_string(), 1.into());
         let result = MagoPluginHandler.resolve_config(map, &GlobalConfiguration::default());
-        assert!(result.config.use_tabs);
+        assert!(result.config.indent_with_tabs);
         assert_eq!(result.config.line_width, 120);
         assert_eq!(result.diagnostics.len(), 1);
         assert_eq!(result.diagnostics[0].property_name, "nope");
