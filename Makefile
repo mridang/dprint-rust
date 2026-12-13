@@ -1,4 +1,4 @@
-.PHONY: default build build-mago build-stylua build-rumdl build-alejandra lint test clean
+.PHONY: default build build-mago build-stylua build-rumdl build-alejandra lint test docs clean
 
 ROOT_BUILD_DIR := $(abspath build)
 
@@ -30,6 +30,11 @@ test:
 	$(MAKE) -C src/stylua test
 	$(MAKE) -C src/rumdl test
 	$(MAKE) -C src/alejandra test
+
+docs:
+	cargo doc --no-deps --workspace --target wasm32-unknown-unknown
+	mkdir -p $(ROOT_BUILD_DIR)/docs
+	cp -R target/wasm32-unknown-unknown/doc/. $(ROOT_BUILD_DIR)/docs
 
 clean:
 	cargo clean
