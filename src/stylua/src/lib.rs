@@ -20,9 +20,9 @@ pub struct Configuration {
     pub indent_width: u32,
     pub use_tabs: bool,
     pub quote_style: QuoteStyle,
+    pub verify: bool,
 }
 
-#[derive(Default)]
 pub struct StyLuaPluginHandler;
 
 impl SyncPluginHandler<Configuration> for StyLuaPluginHandler {
@@ -88,6 +88,7 @@ impl SyncPluginHandler<Configuration> for StyLuaPluginHandler {
                 indent_width: indent_width as u32,
                 use_tabs,
                 quote_style,
+                verify: false,
             },
             diagnostics,
             file_matching: FileMatchingInfo {

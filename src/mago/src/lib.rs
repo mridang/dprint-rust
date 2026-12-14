@@ -17,15 +17,15 @@ use std::borrow::Cow;
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Configuration {
-    pub line_width: u32,
+    pub max_width: u32,
     pub indent_width: u32,
     pub use_tabs: bool,
 }
 
 #[derive(Default)]
-pub struct MagoPluginHandler;
+pub struct MagoHandler;
 
-impl SyncPluginHandler<Configuration> for MagoPluginHandler {
+impl SyncPluginHandler<Configuration> for MagoHandler {
     fn plugin_info(&mut self) -> PluginInfo {
         let version = env!("CARGO_PKG_VERSION").to_string();
         PluginInfo {
@@ -64,7 +64,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         let indent_width = get_value(
             &mut config,
             "indentWidth",
-            global_config.indent_width.unwrap_or(4),
+            global_config.indent_width.unwrap_or(8),
             &mut diagnostics,
         );
         let use_tabs = get_value(
@@ -78,7 +78,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
 
         PluginResolveConfigurationResult {
             config: Configuration {
-                line_width,
+                max_width: line_width,
                 indent_width: indent_width as u32,
                 use_tabs,
             },
@@ -110,7 +110,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         let arena = Bump::new();
 
         let settings = FormatSettings {
-            print_width: request.config.line_width as usize,
+            print_width: request.config.max_width as usize,
             tab_width: request.config.indent_width as usize,
             use_tabs: request.config.use_tabs,
             ..Default::default()
@@ -127,7 +127,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-dprint_core::generate_plugin_code!(MagoPluginHandler, MagoPluginHandler);
+dprint_core::generate_plugin_code!(MagoHandler, MagoHandler);
 
 #[cfg(test)]
 mod tests {
