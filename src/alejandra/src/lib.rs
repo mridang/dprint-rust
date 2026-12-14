@@ -18,6 +18,7 @@ pub struct Configuration {
     pub use_tabs: bool,
 }
 
+/// The plugin handler.
 #[derive(Default)]
 pub struct AlejandraPluginHandler;
 

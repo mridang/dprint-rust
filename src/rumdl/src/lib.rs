@@ -2,6 +2,11 @@ use anyhow::{anyhow, Result};
 use dprint_core::configuration::{
     get_unknown_property_diagnostics, get_value, ConfigKeyMap, GlobalConfiguration,
 };
+/// Returns the plugin key.
+pub fn plugin_key() -> &'static str {
+    "rumdl"
+}
+
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 use dprint_core::generate_plugin_code;
 use dprint_core::plugins::{
