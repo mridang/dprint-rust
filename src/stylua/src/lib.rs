@@ -17,7 +17,7 @@ use stylua_lib::{
 #[serde(rename_all = "camelCase")]
 pub struct Configuration {
     pub line_width: u32,
-    pub indent_width: u32,
+    pub indent_width: u8,
     pub use_tabs: bool,
     pub quote_style: QuoteStyle,
 }
@@ -85,7 +85,7 @@ impl SyncPluginHandler<Configuration> for StyLuaPluginHandler {
         PluginResolveConfigurationResult {
             config: Configuration {
                 line_width,
-                indent_width: indent_width as u32,
+                indent_width: indent_width as u8,
                 use_tabs,
                 quote_style,
             },

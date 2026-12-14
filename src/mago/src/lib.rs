@@ -19,7 +19,7 @@ use std::borrow::Cow;
 pub struct Configuration {
     pub line_width: u32,
     pub indent_width: u32,
-    pub use_tabs: bool,
+    use_tabs: bool,
 }
 
 #[derive(Default)]

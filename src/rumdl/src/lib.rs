@@ -17,7 +17,7 @@ use serde::Serialize;
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Configuration {
-    pub line_length: u32,
+    pub line_length: u64,
     pub flavor: MarkdownFlavor,
 }
 
@@ -71,7 +71,7 @@ impl SyncPluginHandler<Configuration> for RumdlPluginHandler {
 
         PluginResolveConfigurationResult {
             config: Configuration {
-                line_length,
+                line_length: line_length as u64,
                 flavor,
             },
             diagnostics,

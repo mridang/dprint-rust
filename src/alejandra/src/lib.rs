@@ -15,7 +15,6 @@ use serde::Serialize;
 pub struct Configuration {
     pub line_width: u32,
     pub indent_width: u32,
-    pub use_tabs: bool,
 }
 
 #[derive(Default)]
@@ -63,12 +62,6 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
             global_config.indent_width.unwrap_or(2),
             &mut diagnostics,
         );
-        let use_tabs = get_value(
-            &mut config,
-            "useTabs",
-            global_config.use_tabs.unwrap_or(false),
-            &mut diagnostics,
-        );
 
         diagnostics.extend(get_unknown_property_diagnostics(config));
 
@@ -76,7 +69,6 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
             config: Configuration {
                 line_width,
                 indent_width: indent_width as u32,
-                use_tabs,
             },
             diagnostics,
             file_matching: FileMatchingInfo {
