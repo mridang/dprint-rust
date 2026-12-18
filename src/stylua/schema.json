@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mridang/dprint-rust/releases/latest/download/stylua.schema.json",
+  "title": "dprint-plugin-stylua",
+  "description": "Configuration for the StyLua Lua formatter plugin.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "locked": {
+      "description": "Whether the configuration is not allowed to be overridden or extended.",
+      "type": "boolean"
+    },
+    "lineWidth": {
+      "description": "The width of a line the formatter tries to stay under.",
+      "type": "integer",
+      "default": 120
+    },
+    "indentWidth": {
+      "description": "The number of characters for an indent.",
+      "type": "integer",
+      "default": 2
+    },
+    "useTabs": {
+      "description": "Whether to use tabs for indentation.",
+      "type": "boolean",
+      "default": false
+    },
+    "quoteStyle": {
+      "description": "The style of quotes to use in string literals.",
+      "type": "string",
+      "default": "AutoPreferDouble",
+      "enum": [
+        "AutoPreferDouble",
+        "AutoPreferSingle",
+        "ForceDouble",
+        "ForceSingle"
+      ]
+    }
+  }
+}

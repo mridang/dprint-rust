@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mridang/dprint-rust/releases/latest/download/rumdl.schema.json",
+  "title": "dprint-plugin-rumdl",
+  "description": "Configuration for the rumdl Markdown formatter plugin.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "locked": {
+      "description": "Whether the configuration is not allowed to be overridden or extended.",
+      "type": "boolean"
+    },
+    "lineWidth": {
+      "description": "The width of a line the formatter tries to stay under.",
+      "type": "integer",
+      "default": 120
+    },
+    "flavor": {
+      "description": "The Markdown flavor to use.",
+      "type": "string",
+      "default": "standard",
+      "enum": [
+        "standard",
+        "gfm",
+        "github",
+        "commonmark",
+        "mkdocs",
+        "mdx",
+        "pandoc",
+        "quarto",
+        "qmd",
+        "rmd",
+        "rmarkdown",
+        "obsidian",
+        "kramdown",
+        "jekyll",
+        "azure_devops",
+        "azure",
+        "ado",
+        "myst",
+        "mystmd",
+        "hugo",
+        "goldmark",
+        "mdg",
+        "markdown_with_gherkin",
+        "gh-aw"
+      ]
+    }
+  }
+}
