@@ -33,7 +33,7 @@ impl SyncPluginHandler<Configuration> for RumdlPluginHandler {
             config_key: "rumdl".to_string(),
             help_url: "https://github.com/rvben/rumdl".to_string(),
             config_schema_url:
-                "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/rumdl.schema.json"
+                "https://github.com/mridang/dprint-rust/releases/latest/download/rumdl.schema.json"
                     .to_string(),
             update_url: None,
         }
@@ -156,7 +156,7 @@ mod tests {
         let info = RumdlPluginHandler::default().plugin_info();
         assert_eq!(
             info.config_schema_url,
-            "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/rumdl.schema.json"
+            "https://github.com/mridang/dprint-rust/releases/latest/download/rumdl.schema.json"
         );
     }
 

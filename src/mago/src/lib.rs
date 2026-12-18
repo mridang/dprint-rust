@@ -34,7 +34,7 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
             config_key: "mago".to_string(),
             help_url: "https://github.com/carthage-software/mago".to_string(),
             config_schema_url:
-                "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/mago.schema.json"
+                "https://github.com/mridang/dprint-rust/releases/latest/download/mago.schema.json"
                     .to_string(),
             update_url: None,
         }
@@ -145,7 +145,7 @@ mod tests {
         let info = MagoPluginHandler::default().plugin_info();
         assert_eq!(
             info.config_schema_url,
-            "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/mago.schema.json"
+            "https://github.com/mridang/dprint-rust/releases/latest/download/mago.schema.json"
         );
     }
 

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/stylua.schema.json",
+  "$id": "https://github.com/mridang/dprint-rust/releases/latest/download/stylua.schema.json",
   "title": "dprint-plugin-stylua",
   "description": "Configuration for the StyLua Lua formatter plugin.",
   "type": "object",

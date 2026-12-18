@@ -30,7 +30,7 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
             config_key: "alejandra".to_string(),
             help_url: "https://github.com/kamadorueda/alejandra".to_string(),
             config_schema_url:
-                "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/alejandra.schema.json"
+                "https://github.com/mridang/dprint-rust/releases/latest/download/alejandra.schema.json"
                     .to_string(),
             update_url: None,
         }
@@ -144,7 +144,7 @@ mod tests {
         let info = AlejandraPluginHandler::default().plugin_info();
         assert_eq!(
             info.config_schema_url,
-            "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/alejandra.schema.json"
+            "https://github.com/mridang/dprint-rust/releases/latest/download/alejandra.schema.json"
         );
     }
 

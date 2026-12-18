@@ -34,7 +34,7 @@ impl SyncPluginHandler<Configuration> for StyLuaPluginHandler {
             config_key: "stylua".to_string(),
             help_url: "https://github.com/JohnnyMorganz/StyLua".to_string(),
             config_schema_url:
-                "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/stylua.schema.json"
+                "https://github.com/mridang/dprint-rust/releases/latest/download/stylua.schema.json"
                     .to_string(),
             update_url: None,
         }
@@ -155,7 +155,7 @@ mod tests {
         let info = StyLuaPluginHandler::default().plugin_info();
         assert_eq!(
             info.config_schema_url,
-            "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/stylua.schema.json"
+            "https://github.com/mridang/dprint-rust/releases/latest/download/stylua.schema.json"
         );
     }
 

@@ -12,7 +12,7 @@ build:
 	cp schema.json $(OUT_DIR)/$(PLUGIN).schema.json
 	version=$$(cat VERSION); \
 	checksum=$$(shasum -a 256 $(OUT_DIR)/$(PLUGIN).wasm | cut -d " " -f 1); \
-	printf '{"schemaVersion":1,"url":"https://github.com/mridang/dprint-plugin-rusty/releases/download/v%s/%s.wasm","version":"%s","checksum":"%s"}\n' "$$version" "$(PLUGIN)" "$$version" "$$checksum" > $(OUT_DIR)/$(PLUGIN).latest.json
+	printf '{"schemaVersion":1,"url":"https://github.com/mridang/dprint-rust/releases/download/v%s/%s.wasm","version":"%s","checksum":"%s"}\n' "$$version" "$(PLUGIN)" "$$version" "$$checksum" > $(OUT_DIR)/$(PLUGIN).latest.json
 
 test:
 	cargo test -p dprint-plugin-mago -- --nocapture

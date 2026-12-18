@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/mago.schema.json",
+  "$id": "https://github.com/mridang/dprint-rust/releases/latest/download/mago.schema.json",
   "title": "dprint-plugin-mago",
   "description": "Configuration for the mago PHP formatter plugin.",
   "type": "object",

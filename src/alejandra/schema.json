@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/alejandra.schema.json",
+  "$id": "https://github.com/mridang/dprint-rust/releases/latest/download/alejandra.schema.json",
   "title": "dprint-plugin-alejandra",
   "description": "Configuration for the alejandra Nix formatter plugin.",
   "type": "object",
