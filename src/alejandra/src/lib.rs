@@ -29,18 +29,25 @@ impl SyncPluginHandler<Configuration> for AlejandraPluginHandler {
             version: version.clone(),
             config_key: "alejandra".to_string(),
             help_url: "https://github.com/kamadorueda/alejandra".to_string(),
-            config_schema_url: format!(
-                "https://plugins.dprint.dev/mridang/dprint-plugin-rusty/{}/alejandra-schema.json",
-                version
-            ),
+            config_schema_url:
+                "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/alejandra.schema.json"
+                    .to_string(),
             update_url: None,
         }
     }
 
     fn license_text(&mut self) -> String {
-        std::str::from_utf8(include_bytes!("../../../LICENSE"))
-            .unwrap_or("License not available")
-            .to_string()
+        format!(
+            "{}
+
+---
+
+This plugin wraps alejandra, which is distributed under the following license.
+
+{}",
+            include_str!("../../../LICENSE"),
+            include_str!("../TOOL_LICENSE")
+        )
     }
 
     fn resolve_config(
@@ -129,7 +136,42 @@ dprint_core::generate_plugin_code!(AlejandraPluginHandler, AlejandraPluginHandle
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use alejandra::format::{in_memory, Status};
+
+    #[test]
+    fn plugin_info_points_to_the_released_schema() {
+        let info = AlejandraPluginHandler::default().plugin_info();
+        assert_eq!(
+            info.config_schema_url,
+            "https://github.com/mridang/dprint-plugin-rusty/releases/latest/download/alejandra.schema.json"
+        );
+    }
+
+    #[test]
+    fn license_text_has_the_plugin_and_tool_licenses() {
+        let text = AlejandraPluginHandler::default().license_text();
+        assert!(text.contains("Apache License"));
+        assert!(text.contains("END OF TERMS AND CONDITIONS"));
+        assert!(text.contains("unlicense.org"));
+    }
+
+    #[test]
+    fn schema_matches_the_released_url_and_config_keys() {
+        let schema: serde_json::Value =
+            serde_json::from_str(include_str!("../schema.json")).expect("schema is valid JSON");
+        let info = AlejandraPluginHandler::default().plugin_info();
+        assert_eq!(schema["$id"], info.config_schema_url);
+        let mut keys: Vec<&str> = schema["properties"]
+            .as_object()
+            .expect("properties is an object")
+            .keys()
+            .map(String::as_str)
+            .filter(|key| *key != "locked")
+            .collect();
+        keys.sort();
+        assert_eq!(keys, ["indentWidth", "lineWidth", "useTabs"]);
+    }
 
     #[test]
     fn formats_nix_snippet() {
