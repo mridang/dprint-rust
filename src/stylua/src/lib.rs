@@ -152,7 +152,7 @@ mod tests {
 
     #[test]
     fn plugin_info_points_to_the_released_schema() {
-        let info = StyLuaPluginHandler::default().plugin_info();
+        let info = StyLuaPluginHandler.plugin_info();
         assert_eq!(
             info.config_schema_url,
             "https://github.com/mridang/dprint-rust/releases/latest/download/stylua.schema.json"
@@ -161,7 +161,7 @@ mod tests {
 
     #[test]
     fn license_text_has_the_plugin_and_tool_licenses() {
-        let text = StyLuaPluginHandler::default().license_text();
+        let text = StyLuaPluginHandler.license_text();
         assert!(text.contains("Apache License"));
         assert!(text.contains("END OF TERMS AND CONDITIONS"));
         assert!(text.contains("Mozilla Public License Version 2.0"));
@@ -171,7 +171,7 @@ mod tests {
     fn schema_matches_the_released_url_and_config_keys() {
         let schema: serde_json::Value =
             serde_json::from_str(include_str!("../schema.json")).expect("schema is valid JSON");
-        let info = StyLuaPluginHandler::default().plugin_info();
+        let info = StyLuaPluginHandler.plugin_info();
         assert_eq!(schema["$id"], info.config_schema_url);
         let mut keys: Vec<&str> = schema["properties"]
             .as_object()
