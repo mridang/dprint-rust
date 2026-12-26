@@ -13,4 +13,4 @@ anyhow.workspace = true
 dprint-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-alejandra = "3.1.0"
+alejandra = "6.1.0"
